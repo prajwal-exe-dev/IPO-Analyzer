@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IPO Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 12px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+        }
+
+        .apply { color: #22c55e; }
+        .risky { color: #facc15; }
+        .avoid { color: #ef4444; }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>IPO Analysis</h2>
+
+    <p>Score: {{score}} / 6</p>
+    <p>Expected Listing Price: ₹{{listing_price}}</p>
+
+    {% if decision == "APPLY" %}
+        <h1 class="apply">APPLY</h1>
+    {% elif decision == "RISKY" %}
+        <h1 class="risky">RISKY</h1>
+    {% else %}
+        <h1 class="avoid">AVOID</h1>
+    {% endif %}
+
+    <a href="/">← Analyze Another IPO</a>
+</div>
+
+</body>
+</html>
